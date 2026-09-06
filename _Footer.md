@@ -1,0 +1,1 @@
+UglyFeed · [Documentation](https://github.com/fabriziosalmi/UglyFeed/blob/main/docs/README.md) · [Q&A](https://github.com/fabriziosalmi/UglyFeed/discussions/60) · [Issues](https://github.com/fabriziosalmi/UglyFeed/issues) · AGPL-3.0 · For research and learning: check what you publish

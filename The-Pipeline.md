@@ -1,0 +1,53 @@
+# How the pipeline works
+
+Four scripts, run in order. The **Run scripts** page in the UI has a button that runs the first three sequentially.
+
+```
+main.py           retrieve and group
+llm_processor.py  rewrite each group
+json2rss.py       build the feed
+                  then serve or deploy
+```
+
+## 1. Retrieve and group (`main.py`)
+
+Reads the feeds listed in `input/feeds.txt`, fetches the items, preprocesses the text, vectorises it with TF-IDF, and clusters the result so that items covering the same story end up together.
+
+**Failure looks like**: clusters that mix unrelated stories, or every item alone in its own cluster. Both are silent, and both determine everything that follows. [Tuning the grouping](Tuning-The-Grouping) is about this stage.
+
+## 2. Rewrite (`llm_processor.py`)
+
+Sends each group to the configured model with your prompt, and writes the result as JSON.
+
+**Failure looks like**: an API error, which is visible, or a confident article about a story that never happened, which is not. The model receives whatever the grouping gave it and has no way to know the group was wrong.
+
+This is also the stage that costs money on a hosted provider and takes time on a local one.
+
+## 3. Build the feed (`json2rss.py`)
+
+Turns the rewritten JSON into a valid RSS document, `uglyfeed.xml`, applying retention and presentation settings.
+
+**Failure looks like**: a feed reader refusing the document. If the XML validates and the reader still shows nothing, the problem is usually upstream: an empty JSON because stage 2 produced nothing.
+
+## 4. Serve or deploy
+
+Four ways to get the file out, all equivalent:
+
+| Route | Use |
+| --- | --- |
+| Local filesystem | Scripting, or a reader that reads files |
+| Download from the UI | One-off |
+| HTTP server on `:8001` | `http://<host>:8001/uglyfeed.xml`, started from the **View and Serve XML** page |
+| Push to GitHub or GitLab | From the **Deploy** page. Returns the public URL, which is the simplest way to give a reader something stable |
+
+## Running it on a schedule
+
+The intended shape is a cron job that runs the scripts in order, so the feed refreshes without you. Two things worth deciding first:
+
+**How often.** Each run costs an LLM call per cluster. Hourly against twenty feeds and a hosted model is a real bill; the same thing against Ollama is only electricity.
+
+**What happens when it fails.** A cron job that errors quietly leaves a stale feed that looks fine. Check the exit status, or at least look at the feed's newest timestamp occasionally.
+
+## Where the moderation filter sits
+
+There is a simple post-filter for moderation, applied after generation. It is a filter on output, not a guarantee about it: it catches the shapes it knows.
