@@ -18,7 +18,7 @@ preprocessing:
   additional_stopwords: []
 ```
 
-**Vectorisation** turns the text into TF-IDF vectors:
+**Vectorisation** turns the text into vectors:
 
 ```yaml
 vectorization:
@@ -28,6 +28,8 @@ vectorization:
   min_df: 0.01            # ignore terms in fewer than 1%
   max_features: 5000
 ```
+
+The comment shipped next to `method` says tfidf only, but `main.py` also implements `count` and `hashing`. Two things to know before switching: an unrecognised value raises `ValueError` rather than falling back, and `hashing` receives **only** `ngram_range`, so `max_df`, `min_df` and `max_features` are silently ignored on that path. TF-IDF remains the sensible default for news, since it down-weights the words every outlet uses.
 
 **Clustering** groups the vectors:
 

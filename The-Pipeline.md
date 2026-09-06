@@ -31,7 +31,7 @@ Turns the rewritten JSON into a valid RSS document, `uglyfeed.xml`, applying ret
 
 ## 4. Serve or deploy
 
-Four ways to get the file out, all equivalent:
+Four ways to get the file out. The feed is the same in each case; what differs is who can reach it:
 
 | Route | Use |
 | --- | --- |
@@ -50,4 +50,13 @@ The intended shape is a cron job that runs the scripts in order, so the feed ref
 
 ## Where the moderation filter sits
 
-There is a simple post-filter for moderation, applied after generation. It is a filter on output, not a guarantee about it: it catches the shapes it knows.
+In stage 3, not in the model. `json2rss.py` reads a `moderation` block:
+
+```yaml
+moderation:
+  enabled: false                  # off by default
+  words_file: 'moderation/IT.txt' # EN.txt is also shipped
+  allow_duplicates: false         # drop repeated source links
+```
+
+When enabled it substitutes words found in `words_file` in the title and body, and it is exactly that: a list-driven word replacement over the generated text. It does not read the source, does not compare the output against it, and has no notion of whether the article is accurate. Nothing in the pipeline checks the rewriting for factual drift, which is why the grouping stage matters as much as it does.

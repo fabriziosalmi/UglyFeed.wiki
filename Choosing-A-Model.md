@@ -2,20 +2,22 @@
 
 ## What is supported
 
-| Provider | Models | Where it runs |
-| --- | --- | --- |
-| **Ollama** | any local model: llama3, phi3, qwen2 | Your machine |
-| **OpenAI** | gpt-3.5-turbo, gpt-4, gpt-4o | Hosted |
-| **Groq** | llama3-8b, llama3-70b, gemma-7b-it, mixtral-8x7b | Hosted |
-| **Anthropic** | claude-3-haiku, sonnet, opus | Hosted |
-| **Google Gemini** | free tier included: gemini-2.0-flash, flash-lite, 1.5-flash, gemma-3 | Hosted |
-
-One is active at a time:
+Five providers, one active at a time:
 
 ```yaml
 api_config:
-  selected_api: "Groq"
+  selected_api: "Groq"   # OpenAI, Groq, Anthropic, Ollama, Gemini
 ```
+
+| Provider | Where it runs | Model key |
+| --- | --- | --- |
+| **Ollama** | Your machine | `ollama_model` |
+| **OpenAI** | Hosted | `openai_model` |
+| **Groq** | Hosted | `groq_model` |
+| **Anthropic** | Hosted | `anthropic_model` |
+| **Google Gemini** | Hosted, free tier available | `gemini_model` |
+
+The model name is passed through to the provider rather than checked against a list, so a model released after your copy of `config.yaml` works as soon as your provider serves it. The commented blocks in `config.yaml` are examples, not the supported set: if a name is wrong you get the provider's own error, not a validation message from UglyFeed.
 
 ## Any OpenAI-compatible endpoint works
 
@@ -48,7 +50,7 @@ The `prompts/` folder holds ready-made prompts, and the prompt is where the outp
 
 Two practical notes:
 
-- **Ask for the language explicitly.** A model given Italian sources and no instruction will usually answer in Italian, usually
+- **Ask for the language explicitly.** A model given Italian sources and no instruction will usually answer in Italian, but "usually" is not a setting
 - **Ask for the format explicitly.** The output goes into a feed, so a preamble like "Here is the rewritten article:" ends up in your reader
 
 ## Evaluating the output

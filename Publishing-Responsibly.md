@@ -32,7 +32,7 @@ This is the risk specific to news. An LLM rewriting an article will occasionally
 Two compounding factors here:
 
 - **Grouping errors become fabrications.** If the clustering puts two different stories in one group, the model writes one coherent article about an event that did not happen. See [Tuning the grouping](Tuning-The-Grouping)
-- **Nothing downstream checks.** The moderation filter looks for problematic content, not for factual drift
+- **Nothing downstream checks.** The only filter in the pipeline is a word substitution against a list you supply, off by default, applied when the feed is built. It never compares the output against the source, so no stage of this pipeline can notice that the rewriting is wrong
 
 If anyone other than you reads the feed, **say what it is**. A line in the feed description stating that items are machine-rewritten from the linked sources, and may contain errors, costs nothing and sets the right expectation.
 
