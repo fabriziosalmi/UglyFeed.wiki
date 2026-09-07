@@ -11,9 +11,11 @@ json2rss.py       build the feed
 
 ## 1. Retrieve and group (`main.py`)
 
-Reads the feeds listed in `input/feeds.txt`, fetches the items, preprocesses the text, vectorises it with TF-IDF, and clusters the result so that items covering the same story end up together.
+Reads the feeds listed in `input/feeds.txt`, fetches the items, deduplicates them, preprocesses the text in the language each article is detected to be in, vectorises it with TF-IDF, and groups the result with agglomerative clustering so that items covering the same story end up together.
 
-**Failure looks like**: clusters that mix unrelated stories, or every item alone in its own cluster. Both are silent, and both determine everything that follows. [Tuning the grouping](Tuning-The-Grouping) is about this stage.
+**Only groups holding more than one article are written.** A story covered by a single source is dropped here and never reaches the model or the feed.
+
+**Failure looks like**: groups that mix unrelated stories, or an empty output directory because every item ended up alone. Both are silent, and both determine everything that follows. One setting controls this, and it runs in the direction opposite to its name: see [Tuning the grouping](Tuning-The-Grouping).
 
 ## 2. Rewrite (`llm_processor.py`)
 

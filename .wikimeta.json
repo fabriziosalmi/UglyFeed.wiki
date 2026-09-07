@@ -1,0 +1,6 @@
+{
+  "source_repo": "fabriziosalmi/UglyFeed",
+  "revised_against": "d900eb42eb080e415052b8be3470006fe8aeae4f",
+  "revised_on": "2026-09-07",
+  "notes": "Grouping, preprocessing, vectorisation, provider selection and configuration precedence read from main.py, llm_processor.py, json2rss.py and config.py. Threshold direction, environment casting and the inert similarity_options block reproduced, not inferred. Publishing-Responsibly is editorial and was not re-verified against code."
+}

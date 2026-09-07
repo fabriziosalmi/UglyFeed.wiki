@@ -2,7 +2,7 @@
 
 ## What is supported
 
-Five providers, one active at a time:
+Five providers are wired to `selected_api`, one active at a time:
 
 ```yaml
 api_config:
@@ -18,6 +18,24 @@ api_config:
 | **Google Gemini** | Hosted, free tier available | `gemini_model` |
 
 The model name is passed through to the provider rather than checked against a list, so a model released after your copy of `config.yaml` works as soon as your provider serves it. The commented blocks in `config.yaml` are examples, not the supported set: if a name is wrong you get the provider's own error, not a validation message from UglyFeed.
+
+**Three more clients exist and are not reachable through `selected_api`.**
+`llm_processor.py` implements Azure OpenAI, Together AI and Mistral as well, but
+only the five above have an entry in its `api_mappings` table. An unrecognised
+`selected_api` falls through to a branch that reads four flat keys instead, which
+is how you reach them:
+
+```yaml
+api_config:
+  selected_api: "mistral"    # or "azure", or "together"
+  provider: "mistral"
+  api_key: "<your key>"
+  model: "<model name>"
+  api_url: "<endpoint>"
+```
+
+The same branch accepts any provider name the client factory knows. If the name
+is not one of the eight, you get `ValueError: Unsupported provider`.
 
 ## Any OpenAI-compatible endpoint works
 

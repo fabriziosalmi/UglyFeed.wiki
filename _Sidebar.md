@@ -3,6 +3,7 @@
 **In this wiki**
 - [How the pipeline works](The-Pipeline)
 - [Tuning the grouping](Tuning-The-Grouping)
+- [Configuration precedence](Configuration-Precedence)
 - [Choosing a model](Choosing-A-Model)
 - [Publishing responsibly](Publishing-Responsibly)
 
